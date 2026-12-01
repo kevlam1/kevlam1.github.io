@@ -865,6 +865,29 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 38. An Extra Artifacts section
+
+**Date:** 2026-12-01
+**Summary:** Added an "Extra Artifacts" section between Artifacts and Side Projects, starting with a locked Loadout card.
+
+**What I asked for**
+- Told Claude Code to make a new section for my extra artifacts, following the layout we already have.
+
+**What changed**
+- New `#extra-artifacts` section with the same heading, lead line and card grid as the other two sections, plus an "Extras" tab in the nav between Artifacts and Side Projects.
+- One card for Loadout, set up the way Overloaded's was before it went live: `locked` with the yellow "In progress" tag, "Toolkit: TBA", "Reflection coming soon", and links to the live site and the GitHub repo. The description is the one-line pitch from Loadout's own README. The image is the plain grid background until I have a screenshot.
+- With six tabs the nav no longer fit on a phone ("Connect" ran into the edge of the pill), so on screens under 520px the tab spacing and text size now shrink a little with the screen width.
+
+**What I checked**
+- Claude ran the page in headless Chrome at desktop width and at 360, 390 and 520px phone widths, looked at the screenshots, and measured that the nav fits at all three phone widths with no sideways scrolling. No console errors.
+- Not checked: a real phone, Safari or Firefox.
+
+**Decisions**
+- Called the tab "Extras" instead of "Extra Artifacts" to keep the nav short on phones.
+- Kept the card locked, since Loadout isn't finished. It gets unlocked like the other cards when it is.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**

@@ -513,6 +513,7 @@
 
         /* Cards */
         #artifacts .wrap,
+        #extra-artifacts .wrap,
         #side-projects .wrap{
             max-width:1400px;
         }
@@ -2048,8 +2049,8 @@
             .tabs{padding:0 4px}
 
             .tabs a{
-                padding:0 7px;
-                font-size:.78rem;
+                padding:0 clamp(4px,1.2vw,7px);
+                font-size:clamp(.7rem,3.1vw,.78rem);
                 letter-spacing:.02em;
             }
 
@@ -2307,6 +2308,7 @@
             <a href="#intro">Intro</a>
             <a href="#about">About</a>
             <a href="#artifacts">Artifacts</a>
+            <a href="#extra-artifacts">Extras</a>
             <a href="#side-projects">Side Projects</a>
             <a href="#connect">Connect</a>
         </div>
@@ -2720,6 +2722,61 @@
                                 <a class="hover-link" href="https://overloaded-spell.vercel.app" target="_blank" rel="noopener">Visit Overloaded</a>
                                 <a class="hover-link github-link" href="https://github.com/kevlam1/Overloaded" target="_blank" rel="noopener">View on GitHub</a>
                                 <a class="hover-link build-log-link" href="https://overloaded-spell.vercel.app/logs" target="_blank" rel="noopener">View Build Log</a>
+                            </p>
+
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- EXTRA ARTIFACTS -->
+    <section id="extra-artifacts">
+        <div class="wrap">
+
+            <h2>Extra Artifacts</h2>
+
+            <p class="lead">
+                Artifacts I'm building beyond the five required ones.
+            </p>
+
+            <div class="cards">
+
+                <!-- Extra 1: Loadout -->
+                <div class="card-entrance" style="--card-i:0">
+                    <article class="card locked in-progress" id="extra-1">
+
+                        <div class="media">
+                            <img src="images/Artifact%20Images%20Background.jpg" alt="Image coming soon" width="1200" height="1200" loading="lazy" decoding="async">
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="meta">
+                                <span>Extra Artifact &middot; Loadout</span>
+                                <span class="status in-progress">In progress</span>
+                            </div>
+
+                            <h3>Loadout</h3>
+
+                            <p class="desc">
+                                A profile site that works like a resume for your gaming personality: the games you play,
+                                your mains, and who you play, looked up by your Loadout username.
+                            </p>
+
+                            <div class="toolkit" aria-label="Toolkit">
+                                <span class="toolkit-pill">Toolkit: TBA</span>
+                            </div>
+
+                            <p class="reflection">Reflection coming soon.</p>
+
+                            <p class="links">
+                                <a class="hover-link" href="https://loadoutgg.vercel.app" target="_blank" rel="noopener">Visit Loadout</a>
+                                <a class="hover-link" href="https://github.com/kevlam1/loadout" target="_blank" rel="noopener">View on GitHub</a>
                             </p>
 
                         </div>
