@@ -457,6 +457,13 @@
         }
 
         .intro-stars i{
+            /* defaults only: the opening script gives every star its own values inline */
+            --s:12px;
+            --dur:2s;
+            --delay:0s;
+            --a:0deg;
+            --r:45;
+            --twist:0deg;
             position:absolute;
             top:0;
             left:0;
@@ -879,7 +886,7 @@
            a,b = top edge / width, c,d = left edge / height (the frame is 776 x 485 units).
            --------------------------------------------------------- */
         .card:not(.modal-card) .media:has(.demo-media){
-            background:#161616 url("images/Artifact%20Images%20Background.jpg") center / cover no-repeat;
+            background:#161616 url("images/placeholder-grid.jpg") center / cover no-repeat;
         }
 
         .card:not(.modal-card) .demo-media{container-type:size}
@@ -2751,7 +2758,7 @@
                     <article class="card live in-progress" id="extra-1">
 
                         <div class="media">
-                            <img src="images/Artifact%20Images%20Background.jpg" alt="Image coming soon" width="1200" height="1200" loading="lazy" decoding="async">
+                            <img src="images/placeholder-grid.jpg" alt="Image coming soon" width="1200" height="1200" loading="lazy" decoding="async">
                         </div>
 
                         <div class="card-body">

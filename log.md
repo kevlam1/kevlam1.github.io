@@ -908,6 +908,28 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 40. Clearing IntelliJ's red errors
+
+**Date:** 2026-12-01
+**Summary:** IntelliJ showed 15 red errors in `index.html`. None of them broke the site, but I cleared the ones that could be fixed cleanly.
+
+**What I asked for**
+- Told Claude Code there were a lot of red-line errors and asked it to fix up the portfolio, then sent a screenshot of IntelliJ's Problems panel when it asked which errors I meant.
+
+**What changed**
+- 10 errors were "Cannot resolve custom property" on the opening's stars (`--s`, `--dur`, `--delay`, `--a`, `--r`, `--twist`). The script sets those on each star, so IntelliJ couldn't find them in the CSS. The `.intro-stars i` rule now gives each one a default value, and the script's own values still win.
+- 1 error was IntelliJ not finding `Artifact%20Images%20Background.jpg`, because it doesn't read `%20` as a space. I agreed to rename the image to `images/placeholder-grid.jpg` (lowercase, no spaces, like my other site files), and Claude updated both places in `index.html` that use it and the mention in `docs/SITE_GUIDE.md`.
+- The other 4 errors are left alone: IntelliJ doesn't know `clip-path: path(...)` or `var()` inside a gradient mask, but browsers support both.
+
+**What I checked**
+- Claude loaded the page in headless Chrome: the stars still got their own random sizes and angles (not the defaults), the renamed image loaded on the Artifact 3 card and the Loadout card, and there were no 404s or console errors. It looked at screenshots of the opening and the Artifact 3 card.
+- Not checked: that the red marks are gone in IntelliJ itself. Claude can't see my editor, so I need to look.
+
+**Decisions**
+- Left the yellow warnings (58) alone for now, since I only asked about the red ones.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
