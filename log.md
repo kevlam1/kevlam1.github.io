@@ -888,6 +888,26 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 39. Making the Loadout card clickable
+
+**Date:** 2026-12-01
+**Summary:** Changed my mind from entry 38 and made the Loadout card clickable now, the same way I did for Overloaded in entry 34.
+
+**What I asked for**
+- Told Claude Code to make the Loadout card clickable, then commit and push to main.
+
+**What changed**
+- The card changed from `locked` to `live`, so it tilts on hover and opens the popup. It keeps the yellow "In progress" tag, since Loadout isn't done.
+- Its links now match the other live cards: "Visit Loadout" on the card, with "View on GitHub" and a new "View Build Log" (`loadoutgg.vercel.app/logs/`) shown only in the popup.
+- The toolkit is still "TBA" and the reflection is still "coming soon".
+
+**What I checked**
+- The live site, the `/logs/` page and the GitHub repo all returned HTTP 200.
+- Claude clicked the card in headless Chrome at desktop and phone width, with and without reduced motion. The popup opened each time with all three buttons, and the card face showed only "Visit Loadout". No console errors.
+- On a phone the popup's buttons sit over the toolkit and reflection text as it scrolls. Claude opened Overloaded's popup at the same width to compare, and it does the same, so that's the existing design and not something new.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
