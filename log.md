@@ -930,6 +930,31 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 41. Real images for the Artifact 5 card, and an empty Week 4 slot
+
+**Date:** 2026-12-04
+**Summary:** The Artifact 5 card has a real image now, made from my own screenshots: the home screen tilted on the grid like the other cards, and the lobby screen, tilted the same way, when the card is opened.
+
+**What I asked for**
+- Dropped in two screenshots, the Overloaded home page and the lobby page, and asked Claude to make the card's image from the home page, show the lobby page instead once the card is opened, and match the look of the other artifacts' images. Also asked to prepare Week 4 for the reflection.
+
+**What changed**
+- `images/artifact-5.jpg`: the home page screenshot, composited onto the same grid background and tilt as Artifact 1, 2 and 4's thumbnails (measured corners, no new recipe).
+- `images/artifact-5-open.jpg` (new): the lobby screenshot, on the same grid with the same tilt, border and shadow as every other card image. This is a new idea for this site: every other card shows the same picture in both places, just bigger in the popup. Artifact 5 now swaps to a second, different picture when opened, shown through CSS classes (`media-collapsed` / `media-open`) rather than the card's `id`, since the popup clone drops its `id` attribute.
+- The first version of the lobby image was flat (no tilt, no grid), which didn't match the other artifacts' images, so I asked for it to be redone. Claude rebuilt it in headless Chrome: the screenshot gets one CSS `matrix()` onto the corners already measured in `docs/SITE_GUIDE.md`. To prove the recipe, it first rebuilt the home image the same way and it came out the same as the existing one.
+- Added a Week 4 slot to the reflection, collapsed and empty ("Reflection coming soon"), the same way Week 3 was set up before I had its text.
+
+**What I checked**
+- Looked at both finished images myself before using them.
+- Counted the opening and closing tags in the reflection block and the `<img>` markup; both balance.
+- Claude took headless Chrome screenshots of the card closed and opened, at desktop (1440 wide) and phone (390 wide) widths: home screen on the card, tilted lobby in the popup, no console errors.
+- Not checked: on my real phone.
+
+**Decisions**
+- Kept the original screenshots (`images/overloaded (Home page).png`, `images/overloaded (Lobby).png`) and the older `images/scrawdle frontpage.png` out of git for now, same as before. They're source files, not something the site serves.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
@@ -947,6 +972,7 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 - **Illustration clipped on phones:** the Artifact 3 demo's bars were cut off at narrow widths because Claude Code reused the aspect ratio meant for cropped photos, which is too short for an illustration with real content in it (section 24). A deeper version of the same mistake, a bar's own number overlapping the bar, only showed up once I had it zoom into a screenshot instead of looking at the normal size.
 - **Told me the demo bars worked when they did not:** the result bars never filled in motion mode and the scan lines were not staggered, because Claude Code's `nth-child` selectors counted the window dots. It looked at the screenshots, called them fine, and wrote in section 25 that the bars "grow with an ease". It only caught the bug by measuring the real element (section 26). Its first two fixes for the cropped popup images were also wrong (overlapping text, then a collapsed popup on phones) before the real causes were found.
 - **Illustration had nothing actually moving:** the first version showed the whole typed command at once with just a static blinking cursor, which read as broken rather than a finished animation (section 25). It also never gave Artifact 2's and Artifact 3's outside links `target="_blank"`, despite that already being a documented rule for this site.
+- **Flat lobby image, and "no browser":** I asked for the Artifact 5 images to match the other artifacts' look, but Claude Code made the opened lobby image flat with no grid or tilt, reasoning that opening should show it "clearly" (section 41). It also wrote that it had no browser to check the card, when headless Chrome was installed and worked as soon as it tried.
 
 **ChatGPT**
 - Twice (the card entrance and the first blur), it wrote code and then reversed itself in the same message, and ignored my instruction to stop. I found Claude clearer about exactly which part of the code to change.

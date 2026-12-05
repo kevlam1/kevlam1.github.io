@@ -680,6 +680,15 @@
             transition:transform .9s var(--ease);
         }
 
+        /* Artifact 5 only: the card face shows the home screen and opening it shows the lobby,
+           both tilted onto the grid the same way as the other live cards' images. Scoped by
+           class, not #artifact-5, because the popup clone drops its id (see LESSONS_LEARNED.md). */
+        .media .media-open{display:none}
+
+        .card.modal-card .media .media-collapsed{display:none}
+
+        .card.modal-card .media .media-open{display:block}
+
         .media::after{
             content:"";
             position:absolute;
@@ -2662,7 +2671,8 @@
                     <article class="card live in-progress" id="artifact-5">
 
                         <div class="media">
-                            <img src="images/artifact-5.jpg" alt="Image coming soon" width="1200" height="1200" loading="lazy" decoding="async">
+                            <img class="media-collapsed" src="images/artifact-5.jpg" alt="Overloaded's home screen, with Play solo, Play a precon and Import your deck buttons" width="1200" height="1200" loading="lazy" decoding="async">
+                            <img class="media-open" src="images/artifact-5-open.jpg" alt="Overloaded's lobby screen, with four player seats, the table code and match settings" width="1200" height="1200" loading="lazy" decoding="async">
                         </div>
 
                         <div class="card-body">
@@ -2722,6 +2732,10 @@
                                         new site with me, and together we wrote down about 60 points of feedback, bugs and all. The
                                         redesign came out a success, and I've already fixed around 80% of that feedback, but the rest
                                         will carry into week 4.</p>
+                                </details>
+                                <details class="reflection-week">
+                                    <summary><span class="week-tag">Week 4</span><span class="week-chevron" aria-hidden="true"></span></summary>
+                                    <p>Reflection coming soon.</p>
                                 </details>
                             </div>
 
