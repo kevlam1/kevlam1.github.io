@@ -955,6 +955,19 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 42. Artifact 5's Week 4 reflection
+
+**Date:** 2026-12-06
+**Summary:** Added my Week 4 reflection for Overloaded, shortened from my Unit 9 PDF.
+
+**What I asked for**
+- Gave Claude Code my Unit 9 reflection and asked it to rewrite it to match my earlier Artifact 5 weeks.
+
+**What changed**
+- The Week 4 slot now has my reflection instead of "Reflection coming soon." Claude kept my points and took two details from my Unit 9 time log: the shortcuts and adding every Commander precon. It left out the overnight `/loop` build, since that was for Loadout, not Overloaded.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
