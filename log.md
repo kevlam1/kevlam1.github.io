@@ -1012,6 +1012,27 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 45. Checking the Artifact 5 card against the Overloaded README
+
+**Date:** 2026-12-13
+**Summary:** Fixed the card's description, which said friends "build decks" on Overloaded when they actually paste one in or pick a precon, and added an empty Week 5 slot for a closing reflection.
+
+**What I asked for**
+- Asked Claude Code to read the Overloaded repo's README and related files and tell me if anything on the card needed updating. It compared the README, `package.json` and the live links against the card and suggested two changes, which I said yes to.
+
+**What changed**
+- `index.html`, the Artifact 5 description: "where friends build decks" became "where friends bring a deck". Overloaded has no deck builder (it's still on my not-done list); you paste a decklist from Moxfield, Archidekt or ManaBox, or pick one of 206 precons.
+- `index.html`, the Artifact 5 reflection: a fifth week, collapsed and empty ("Reflection coming soon"), the same way Week 4 was set up before I had its text. Week 4 ends with "I hope it comes together by then", so the card needs a few sentences on how it turned out.
+
+**What I checked**
+- The card's three links (live site, GitHub, build log) all return 200. The toolkit pills are all accurate. React, Tailwind, anime.js and three.js are also in the project, but I kept the pills to the core stack, since the README calls the pages plain JavaScript with "a few React islands".
+- Claude Code took headless Chrome screenshots at desktop and phone widths: the new description wraps to the same number of lines, and Week 5 opens under Week 4. No console errors.
+
+**Decisions**
+- Left the toolkit pills as they were.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
