@@ -1033,6 +1033,30 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 46. Turning the demo video down
+
+**Date:** 2026-12-13
+**Summary:** The demo video's music was too loud, so the popup now starts the video at 40% volume, and viewers can still turn it up.
+
+**What I asked for**
+- Told Claude Code the video was too loud.
+
+**What changed**
+- Claude Code measured it first: −20.3 LUFS with peaks at −6 dB, which is what `make-video.mjs` asks for (`loudnorm=I=-21:TP=-6`). That isn't loud by streaming standards, but it's music alone with no narration, and it felt like too much.
+- `index.html`, the card popup script: a new setting at the top, `VIDEO_VOLUME = 0.4`, and one line in `openCard` that gives the popup's video that starting volume (about 8 dB quieter). Volume can't be set in HTML, only from JavaScript, and every time the popup opens it's a fresh copy of the card, so it gets set again each time.
+- `docs/SITE_GUIDE.md`: added `VIDEO_VOLUME 0.4` to the Card modal row of the settings table.
+- The mp4 itself is unchanged, so it's still exactly what the script in the Overloaded repo produced.
+- Then I had it lowered further, from 40% to 15%, and then to 5% (`VIDEO_VOLUME = 0.05`, about 26 dB quieter than the file), in `index.html` and `docs/SITE_GUIDE.md`. Claude Code pointed out that 5% may be close to silent at a normal system volume.
+
+**What I checked**
+- Claude Code checked in headless Chrome at desktop and phone widths: the popup's video starts at 0.4, plays unmuted at 0.4, pauses when the popup closes, and starts at 0.4 again after reopening, even after being turned up. No console errors.
+- Not checked: how it actually sounds (I'll listen myself), and iPhone Safari, which ignores volume set by the page and uses the hardware buttons.
+
+**Decisions**
+- Turned it down on the portfolio instead of re-making the video. Fixing it at the source means changing the music level in `make-video.mjs` and re-running the whole recording, which was too risky on the day the artifact is due. The video file in the Overloaded repo is still at the old level.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
@@ -1095,4 +1119,4 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 - The Artifact 3 card's animated illustration on a real phone, in Firefox and Safari, and whether 12 seconds is a good loop length. Only checked in headless Chrome so far.
 - The new popups (square screenshots, scrolling text column, and the video-style demo) on a real phone, in Safari and in Firefox. They use `:has()` and container units, and were only tested in headless Chrome.
 - The demo's full screen button on a real phone, a tablet, Safari on a Mac and Firefox. Only tested in headless Chrome, with a simulated click.
-- The Overloaded demo video on the live site after pushing (that `assets/overloaded-demo.mp4` is served as `video/mp4`), with sound, and on a real phone, Safari and Firefox. Only tested in headless Chrome on a local server.
+- The Overloaded demo video on the live site after pushing (that `assets/overloaded-demo.mp4` is served as `video/mp4`), with sound, and on a real phone, Safari and Firefox. Only tested in headless Chrome on a local server. Whether the 5% starting volume sounds right (and isn't too quiet on other people's computers), and that iPhone Safari (which ignores it) is still acceptable.

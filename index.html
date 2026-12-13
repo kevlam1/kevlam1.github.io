@@ -3405,6 +3405,9 @@
 <script>
     (() => {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // starting volume for a video in the popup (0 to 1); the viewer can still turn it up.
+        // iPhone Safari ignores this and uses the hardware volume.
+        const VIDEO_VOLUME = 0.05;
 
         const dialog = document.createElement('dialog');
         dialog.className = 'modal';
@@ -3420,6 +3423,7 @@
             closing = false;
 
             const clone = card.cloneNode(true);
+            clone.querySelectorAll('video').forEach(v => { v.volume = VIDEO_VOLUME; });
 
             ['id', 'tabindex', 'role', 'aria-haspopup', 'style'].forEach(a => clone.removeAttribute(a));
 
