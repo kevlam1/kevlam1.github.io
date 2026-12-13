@@ -994,6 +994,24 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 44. Artifact 5 goes Live
+
+**Date:** 2026-12-13
+**Summary:** The Artifact 5 card's status pill now says "Live" instead of "In progress", since Overloaded is deployed and the demo video is on the card.
+
+**What I asked for**
+- First I had Claude Code check the card against the new Demo Video requirements (added to the Artifact 5 page on December 11). Then I asked for the Live status pill. I also asked whether "linked from your Artifact 5 card" meant a button to the GitHub file. The page doesn't say what kind of link, and the card has both: the "Video file in the repo" link to GitHub and the player itself.
+
+**What changed**
+- `index.html`, the Artifact 5 card: `class="card live in-progress"` became `class="card live"`, and the pill became `<span class="status live">Live</span>`, the same as the other live cards. The `in-progress` class only did anything on locked cards, so removing it changes nothing else. The description, toolkit, reflection, images and links are unchanged, and so is the Extra Artifacts card's "In progress".
+
+**What I checked**
+- The demo video against the requirements: 98.53 seconds by ffprobe (60 to 120 needed); it shows the real site; one frame every 4 seconds all have captions or on-screen text; it's made by `demo/make-video.mjs`; and the mp4 and script are committed on both `main` and `development` of the Overloaded repo, and the card's `/blob/main/` link returns 200. It's only linked from the card once I push this portfolio.
+- Claude Code took headless Chrome screenshots of the card and its popup at desktop (1440 wide) and phone (390 wide) widths: green "Live" pill in both, no console errors.
+- My own rule says a card being unlocked needs its artifact's log to start with a checkbox list of planned features. Overloaded's log doesn't have one; its "What I set out to build" is written as paragraphs.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
