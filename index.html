@@ -1467,6 +1467,46 @@
 
         .card.modal-card .github-link{display:inline-block}
 
+        /* Artifact 5's demo video: hidden on the collapsed card face (a click there opens the
+           popup, and the popup is a separate clone with its own player), shown in the popup above
+           the reflection and fitted to the text column's width. The label shares the "Built with"
+           and "Reflection" label rule. The popup script pauses it on close. */
+        .card .card-video{display:none}
+
+        .card.modal-card .card-video{
+            display:block;
+            margin:var(--rhythm) 0 0;
+            text-align:left;
+        }
+
+        .card.modal-card .card-video::before{
+            content:"Demo video";
+            margin-bottom:10px;
+        }
+
+        .card-video video{
+            display:block;
+            width:100%;
+            height:auto;
+            aspect-ratio:16 / 9;
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:12px;
+            background:#000;
+        }
+
+        .card-video figcaption{
+            margin-top:8px;
+            font-size:.82rem;
+        }
+
+        .card-video figcaption a{
+            color:var(--muted);
+            text-underline-offset:3px;
+        }
+
+        .card-video figcaption a:hover,
+        .card-video figcaption a:focus-visible{color:var(--text)}
+
         dialog.modal{
             border:0;
             padding:20px;
@@ -1647,7 +1687,8 @@
         }
 
         .modal-card .toolkit::before,
-        .card.modal-card .reflection::before{
+        .card.modal-card .reflection::before,
+        .card.modal-card .card-video::before{
             display:block;
             padding-left:16px;
             background:radial-gradient(circle,rgb(var(--glow)) 0 3px,transparent 3.5px) left center / 14px 14px no-repeat;
@@ -2697,6 +2738,14 @@
                                 <span class="toolkit-pill">Claude Code</span>
                             </div>
 
+                            <figure class="card-video">
+                                <video controls preload="metadata" playsinline width="1920" height="1080" poster="images/overloaded-demo-poster.jpg" aria-label="Overloaded demo video, 1 minute 39 seconds, with music">
+                                    <source src="assets/overloaded-demo.mp4" type="video/mp4">
+                                    <a href="assets/overloaded-demo.mp4">Download the Overloaded demo video (MP4)</a>
+                                </video>
+                                <figcaption><a href="https://github.com/kevlam1/Overloaded/blob/main/demo/overloaded-demo.mp4" target="_blank" rel="noopener">Video file in the repo</a></figcaption>
+                            </figure>
+
                             <div class="reflection">
                                 <details class="reflection-week">
                                     <summary><span class="week-tag">Week 1</span><span class="week-chevron" aria-hidden="true"></span></summary>
@@ -3409,6 +3458,8 @@
 
             closing = true;
             dialog.classList.remove('open');
+            // a closed dialog only hides the clone, and a hidden video keeps playing its music
+            dialog.querySelectorAll('video').forEach(v => v.pause());
 
             const finish = () => {
                 dialog.close();

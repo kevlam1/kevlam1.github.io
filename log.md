@@ -968,6 +968,32 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 43. The Overloaded demo video on the Artifact 5 card
+
+**Date:** 2026-12-13
+**Summary:** The Artifact 5 popup now plays my 1:39 Overloaded demo video right on the page, with a small link to the copy committed in the Overloaded repo.
+
+**What I asked for**
+- The course wants the demo video linked from the Artifact 5 card. The mp4 is already committed in the Overloaded repo, but GitHub's file page doesn't play it, it only offers "View raw" as a download. So I asked Claude Code to first confirm how this site is hosted and that an mp4 would really play there, then copy the video into the portfolio and show it on the card with a `<video>` player (controls, no autoplay since it has music), a poster frame, and a "Video file in the repo" link. I told it to keep the card's existing links exactly as they are and to ask before changing anything else on the card.
+
+**What changed**
+- `assets/overloaded-demo.mp4` (new folder and file): a byte-for-byte copy of `Overloaded/demo/overloaded-demo.mp4` (21.7 MB, same SHA-256). This path is permanent once published.
+- `images/overloaded-demo-poster.jpg` (new): the title card from 1 second into the video ("Overloaded, A browser tabletop for Magic"), made with ffmpeg at 1280x720. It's in `images/` rather than `assets/` because every image on this site lives there.
+- `index.html`, the Artifact 5 card: a `<figure class="card-video">` between the toolkit pills and the reflection, holding `<video controls preload="metadata" playsinline>` with the poster, and a "Video file in the repo" link to the GitHub file page underneath. Its label reads "Demo video", in the same style as "Built with" and "Reflection".
+- `index.html`, CSS: the video is hidden on the collapsed card and only shows in the popup, the same as the GitHub and Build Log links. A click on the card face opens the popup, so a player there would have opened the popup instead of playing. In the popup it fills the text column's width at 16:9.
+- `index.html`, the popup script: one line in `closeCard` pauses any video in the popup. Closing the popup only hides it, and a hidden video keeps playing its music.
+- The card's existing links, images, text and "In progress" status are unchanged.
+
+**What I checked**
+- The site is GitHub Pages (`Server: GitHub.com`), and it serves mp4 files as `Content-Type: video/mp4` with Range requests, which is what lets a browser start and seek a video without downloading all of it. That was checked on another GitHub Pages site's mp4, since mine has none until I push. The file is H.264 + AAC with its index at the front, so the browser can read the length right away.
+- Claude Code opened the card in headless Chrome at desktop (1440 wide) and phone (390 wide) widths, using a small local server that answers Range requests like GitHub Pages does: the popup video loaded (`readyState` 4, duration 98.53 seconds, 1920x1080), the poster and controls showed, it played muted, it paused when the popup closed, the card face looked the same as before, and there were no console errors.
+- Not checked: the live site after pushing, sound, and a real phone, Safari or Firefox.
+
+**Decisions**
+- Kept the video in the popup only, so the card face stays as it was. Whether the card is now finished and gets unlocked is a separate decision.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
@@ -1030,3 +1056,4 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 - The Artifact 3 card's animated illustration on a real phone, in Firefox and Safari, and whether 12 seconds is a good loop length. Only checked in headless Chrome so far.
 - The new popups (square screenshots, scrolling text column, and the video-style demo) on a real phone, in Safari and in Firefox. They use `:has()` and container units, and were only tested in headless Chrome.
 - The demo's full screen button on a real phone, a tablet, Safari on a Mac and Firefox. Only tested in headless Chrome, with a simulated click.
+- The Overloaded demo video on the live site after pushing (that `assets/overloaded-demo.mp4` is served as `video/mp4`), with sound, and on a real phone, Safari and Firefox. Only tested in headless Chrome on a local server.
