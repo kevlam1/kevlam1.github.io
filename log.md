@@ -1057,6 +1057,20 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 
 ---
 
+## 47. Week 5 reflection for Artifact 5
+
+**Date:** 2026-12-13
+**Summary:** Filled in the empty Week 5 slot on the Artifact 5 card with a condensed version of my Unit 10 reflection.
+
+**What I asked for**
+- Gave Claude Code my Unit 10 reflection PDF and asked it to condense it into the Week 5 slot, the same length and style as the earlier weeks.
+
+**What changed**
+- `index.html`, the Artifact 5 reflection: Week 5's "Reflection coming soon" became the condensed text. It keeps the week's polish work, the tutorial built as fighting-game-style drills, Claude's rough first build that I polished, the puzzle lessons planned after finals, and my closing note on the class.
+- Left out the name of the person who asked about a tutorial at show-and-tell, since the site is public.
+
+---
+
 ## Where AI misread me, or I had to correct course
 
 **Claude**
