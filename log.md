@@ -1068,6 +1068,7 @@ A small front-end portfolio with a card for each of the five course artifacts. O
 **What changed**
 - `index.html`, the Artifact 5 reflection: Week 5's "Reflection coming soon" became the condensed text. It keeps the week's polish work, the tutorial built as fighting-game-style drills, Claude's rough first build that I polished, the puzzle lessons planned after finals, and my closing note on the class.
 - Left out the name of the person who asked about a tutorial at show-and-tell, since the site is public.
+- Then I had it reworded and cut down further, from about 165 words to about 110, closer to Weeks 3 and 4, and then once more to about 85 words in plainer, more casual wording. I put my own sentence back in for the show-and-tell question, brought back the line about Claude researching the lesson order, and cut the last two sentences, so it now ends on the puzzle lessons and no longer has a closing note on the class.
 
 ---
 
